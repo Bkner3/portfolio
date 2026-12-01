@@ -99,8 +99,23 @@
     </main>
 
     <footer>
-      <p>This page runs on <a href="https://github.com/" target="_blank">GitHub Pages</a>.</p>
       <p>© 2026 Bernardo</p>
+
+      <p>Commit: <span id="commit">Loading...</span></p>
+
+      <script>
+        fetch("./commit.txt")
+          .then((response) => {
+            if (!response.ok) throw new Error("Commit not found");
+            return response.text();
+          })
+          .then((commit) => {
+            document.getElementById("commit").textContent = commit.trim();
+          })
+          .catch(() => {
+            document.getElementById("commit").textContent = "Unknown";
+          });
+      </script>
     </footer>
   </body>
 </html>
